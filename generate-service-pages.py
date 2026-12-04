@@ -162,13 +162,14 @@ def tailor_emergency_page(page):
     return page.replace('</style>', '\n@media(min-width: 561px){.emergency-team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}</style>', 1)
 
 
-hero='Looking for a dentist <span class="accent">in Leesburg?</span>'
-intro='Meet your Leesburg dentist for thoughtful, comprehensive care and a smile that feels like you.'
+hero='Top-Rated Dentist <span class="accent">in Leesburg</span>'
+intro='From routine cleanings to cosmetic and restorative care, get gentle, stress-free dentistry in Leesburg. Most major PPO insurance plans accepted.'
 for slug,title,line1,line2,description in pages:
  page=source.replace('<title>Leesburg Dentist | Russell Branch Dental</title>',f'<title>{escape(title)} in Leesburg, VA | Russell Branch Dental</title>')
  page=page.replace('content="Comfortable, comprehensive dental care for your family in Leesburg, Virginia."',f'content="{escape(description, quote=True)}"')
  page=page.replace(hero,escape(line1)+' <span class="accent">'+escape(line2)+'</span>')
  page=page.replace(intro,escape(description))
+ page=page.replace('<h2>Request Your Appointment</h2><p>Takes 30 seconds. Our Leesburg team will confirm your time shortly.</p>', '<h2>Come smile with us.</h2><p>Tell us a little about yourself and take the first step toward your visit.</p>', 1)
  page=page.replace('Our services, <span class="accent">centered on you.</span>', escape(service_titles[slug])+', <span class="accent">centered on you.</span>')
  faq_start=page.index('<div class="faq-list">')+len('<div class="faq-list">')
  faq_end=page.index('</div></div></section><section class="office"', faq_start)
