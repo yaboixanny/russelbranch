@@ -31,15 +31,18 @@
 
 @media(max-width:800px){
   .hero{background-image:url('/assets/office/office-room-new.webp');background-position:center;background-size:cover;padding-top:32px;gap:32px}
-  .hero:before{background:linear-gradient(180deg,rgba(25,25,23,.82),rgba(25,25,23,.68))}
+  .hero:before{background:linear-gradient(180deg,rgba(25,25,23,.74),rgba(25,25,23,.59))}
   .hero-video,.hero>div>.eyebrow{display:none}
   .hero h1{margin-top:0}
   .hero a[data-appointment-action]{display:flex;width:min(100%,340px);min-height:52px;margin-inline:auto}
+  .hero>div>.hero-google-review{margin-top:14px}
+  .hero-form-stack>.address{margin-top:0;text-align:center}
   .mobile-call-bar{justify-content:center;background:none;box-shadow:none;pointer-events:none}
   .mobile-call-bar a{width:min(100%,340px);pointer-events:auto}
 }
 @media(max-width:800px) and (prefers-reduced-motion:no-preference){
   .hero a[data-appointment-action] svg{animation:hero-phone-wiggle 3.6s ease-in-out infinite}
+  .mobile-call-bar:not([hidden]) svg{animation:hero-phone-wiggle 3.6s ease-in-out infinite}
   @keyframes hero-phone-wiggle{
     0%,25%,100%{transform:rotate(0)}
     5%,15%{transform:rotate(-12deg)}
@@ -110,6 +113,22 @@ function updateHeroVideo() {
 }
 desktopHeroMedia.addEventListener('change', updateHeroVideo);
 updateHeroVideo();
+
+const heroRating = document.querySelector('.hero-google-review');
+const heroFormStack = heroRating.parentElement;
+const heroAddress = document.querySelector('.hero .address');
+const heroCopy = heroAddress.parentElement;
+function updateHeroDetails() {
+  if (mobileMedia.matches) {
+    heroCopy.append(heroRating);
+    heroFormStack.append(heroAddress);
+  } else {
+    heroCopy.append(heroAddress);
+    heroFormStack.append(heroRating);
+  }
+}
+mobileMedia.addEventListener('change', updateHeroDetails);
+updateHeroDetails();
 
 const appointmentConfirmation = document.getElementById('appointment-confirmation');
 const bookDirectly = document.getElementById('book-appointment-directly');
