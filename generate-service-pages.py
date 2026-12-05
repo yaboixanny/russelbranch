@@ -148,9 +148,9 @@ def tailor_emergency_page(page):
     page = page.replace('including wisdom teeth extractions under deep sedation.</p>',
         'including wisdom teeth extractions under deep sedation. He evaluates urgent concerns that may need oral surgery and discusses the available options.</p>')
     page = page.replace('<li><span class="check">✓</span>Family, cosmetic &amp; emergency dentistry</li>', '')
-    page = page.replace('Come smile with us.', "Let’s take care of your dental emergency.")
-    page = page.replace('Tell us a little about yourself and take the first step toward your visit.',
-        'Choose the reason for your visit, then continue to online booking.')
+    page = page.replace('Request Your Appointment</h2>', 'Let’s take care of your dental emergency.</h2>')
+    page = page.replace('Takes 30 seconds. Our Leesburg team will confirm your time shortly.',
+        'Tell us what’s happening. Our Leesburg team will follow up about your appointment options.')
     options = '<option value="">Select a reason for your visit</option>'
     options += ''.join(f'<option>{escape(reason)}</option>' for reason in [item[0] for item in emergency_services] + ['Something else'])
     page, count = re.subn(r'(<select id="(?:modal-)?visit"[^>]*>).*?(</select>)',
@@ -169,7 +169,6 @@ for slug,title,line1,line2,description in pages:
  page=page.replace('content="Comfortable, comprehensive dental care for your family in Leesburg, Virginia."',f'content="{escape(description, quote=True)}"')
  page=page.replace(hero,escape(line1)+' <span class="accent">'+escape(line2)+'</span>')
  page=page.replace(intro,escape(description))
- page=page.replace('<h2>Request Your Appointment</h2><p>Takes 30 seconds. Our Leesburg team will confirm your time shortly.</p>', '<h2>Come smile with us.</h2><p>Tell us a little about yourself and take the first step toward your visit.</p>', 1)
  page=page.replace('Our services, <span class="accent">centered on you.</span>', escape(service_titles[slug])+', <span class="accent">centered on you.</span>')
  faq_start=page.index('<div class="faq-list">')+len('<div class="faq-list">')
  faq_end=page.index('</div></div></section><section class="office"', faq_start)
