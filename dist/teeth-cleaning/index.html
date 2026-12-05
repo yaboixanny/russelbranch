@@ -30,9 +30,21 @@
 @media(max-width:800px){.desktop-appointment-cta{display:none}}
 
 @media(max-width:800px){
-  .hero{background-image:url('/assets/office/front-desk-hero.webp');background-position:72% center;background-size:cover}
-  .hero:before{background:linear-gradient(180deg,rgba(25,25,23,.84),rgba(25,25,23,.70))}
-  .hero-video{display:none}
+  .hero{background-image:url('/assets/office/office-room-new.webp');background-position:center;background-size:cover;padding-top:32px;gap:32px}
+  .hero:before{background:linear-gradient(180deg,rgba(25,25,23,.82),rgba(25,25,23,.68))}
+  .hero-video,.hero>div>.eyebrow{display:none}
+  .hero h1{margin-top:0}
+  .hero a[data-appointment-action]{display:flex;width:min(100%,340px);min-height:52px;margin-inline:auto}
+  .mobile-call-bar{justify-content:center;background:none;box-shadow:none;pointer-events:none}
+  .mobile-call-bar a{width:min(100%,340px);pointer-events:auto}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  .hero a[data-appointment-action] svg{animation:hero-phone-wiggle 3.6s ease-in-out infinite}
+  @keyframes hero-phone-wiggle{
+    0%,25%,100%{transform:rotate(0)}
+    5%,15%{transform:rotate(-12deg)}
+    10%,20%{transform:rotate(12deg)}
+  }
 }
 </style>
 <!-- Google tag (gtag.js) -->
